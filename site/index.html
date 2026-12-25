@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>stillalive, the free API phone book</title>
+<meta name="description" content="Every free public API in the open lists, called four times a day. Dead ones are crossed out.">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<main>
+<p id="load">Finding the phone book</p>
+<section id="book" class="sky" aria-label="Phone book" hidden></section>
+<section id="how" aria-label="How it works" hidden>
+<div>
+<h2>Four rounds a day, every number</h2>
+<p><a href="https://github.com/kelyonn/stillalive">stillalive</a> is a small script on GitHub that calls every API in the open lists and writes down who picked up. No server, no ads, no accounts.</p>
+<ul class="eg">
+<li><b>Picks up</b><span>It answered the last call.</span></li>
+<li><b>Call refused</b><span>It's there, but turned an unknown visitor away.</span></li>
+<li><b>Takes ages</b><span>Three slow answers in a row: over 2 seconds, and three times its own usual.</span></li>
+<li><b>Missed a call</b><span>It failed just now, twice within a few seconds. That's all it means.</span></li>
+<li><b>Not answering</b><span>At least three failed calls over 24 hours or more.</span></li>
+<li><b>Crossed out</b><span>Two weeks of silence. We still ring once a week, and it comes back the moment it answers.</span></li>
+</ul>
+<div class="g">
+<article><h3>Who's in the book</h3><p>Every API in <a href="https://github.com/public-apis/public-apis">public-apis</a> and <a href="https://github.com/public-api-lists/public-api-lists">public-api-lists</a>, reread every day. To get in, join either list. The opening page and the ads change daily, so nobody gets the best spot.</p></article>
+<article><h3>Behind a key</h3><p>We don't have keys. Those APIs carry a key mark, and we only know that they answer, not that the data is right.</p></article>
+<article><h3>What we call</h3><p>The lists often give a docs page instead of the API. Where we know the real address we call that, and each entry says which one it was.</p></article>
+<article><h3>Good manners</h3><p>One small request a round, a second apart on the same server. If a server says we're calling too often, we wait a day.</p></article>
+<article><h3>When a round is late</h3><p>GitHub sometimes delays or skips one. That leaves a gap in the record, never a failure. If lots of healthy APIs fail at once, we blame our own line and throw the round away.</p></article>
+<article><h3>What it can't tell you</h3><p>Whether the answers are correct, whether the free plan is still free, or whether an API works from your country.</p></article>
+</div>
+<p class="src">The names, links and descriptions come from the two lists above, both MIT. Records from before the first round come from <a href="https://github.com/polygonlab-ai/public-apis-health">PolygonLab's weekly test</a>, also MIT. <a href="licenses.txt">Licences</a></p>
+</div>
+</section>
+</main>
+<nav id="pick" aria-label="Pages"><button type="button" data-v="book">Phone book</button><button type="button" data-v="how">How it works</button><span id="when"></span></nav>
+<script src="common.js"></script>
+<script src="book.js"></script>
+<script>{
+const show=v=>{for(const k of['book','how'])$('#'+k).hidden=k!==v;$$('#pick [data-v]').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v))};
+$('#pick').onclick=e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)};
+addEventListener('hashchange',()=>{if(S.apis){show('book');Book.route(location.hash)}});
+const when=()=>{const t=new Date(S.checked*1000),w=t.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});$('#when').textContent=(S.seed?'Borrowed test from ':Date.now()-t>26*36e5?'No round since ':'Last round ')+w};
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(d=>{Object.assign(S,d);Book.init($('#book'));$('#load').remove();show('book');when()})
+.catch(e=>{console.error(e);const l=$('#load');if(l)l.textContent="The phone book didn't open. Refresh to try again."});
+}</script>
+</body>
+</html>
