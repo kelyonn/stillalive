@@ -13,6 +13,7 @@ const day=s=>new Date(s*1000).toLocaleDateString('en-GB',{day:'numeric',month:'s
 function saw(a){
   if(!a[KIND])return 'Not called yet';
   if(a[KIND]==='n')return 'No answer';
+  if(a[KIND]==='x')return 'Silent to us, but it answered someone else’s test';
   return ({o:'Answered',r:'Answered, but refused a visitor',g:'Page is gone',b:'Server broke'}[a[KIND]])+(a[CODE]?' ('+a[CODE]+')':'');
 }
 const keyWords=a=>a[AUTH]===0?'No key needed':(a[AUTH]===1?'Needs a key':'Needs a sign-in')+', so we only know it answers';

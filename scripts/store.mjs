@@ -24,6 +24,8 @@ export function store(dir) {
       put(p('state.tsv'), '#id\tstate\tfailing_since\tfails\tusual_ms\tslow_run\tlast\tcode\tnext_due\tproven\n' + [...m].sort(byId).map(([id, s]) =>
         [id, s.s, Math.round(s.since / 1000), s.fails, s.ms, s.run, s.k, s.code, Math.round(s.due / 1000), s.proven].join('\t')).join('\n') + '\n');
     },
+    elsewhere() { return new Set(text(p('elsewhere.txt')).split('\n').filter(Boolean)); },
+    saveElsewhere(ids) { put(p('elsewhere.txt'), ids.join('\n') + '\n'); },
     meta() { const t = text(p('meta.json')); return t ? JSON.parse(t) : { day: '', rounds: [], last: 0 }; },
     saveMeta(m) { put(p('meta.json'), JSON.stringify(m, null, 1) + '\n'); },
     marks(f) { const L = text(p(f)).split('\n').filter(l => l && l[0] !== '#'); return new Map(L.map(l => l.split('\t'))); },

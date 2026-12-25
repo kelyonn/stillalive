@@ -25,7 +25,7 @@
 
 <table>
   <tr>
-    <td><sub>IN THE BOOK</sub><br><b>3,000+ APIs</b></td>
+    <td><sub>IN THE BOOK</sub><br><b>4,000+ APIs</b></td>
     <td><sub>ROUNDS</sub><br><b>4 a day</b></td>
     <td><sub>SERVER</sub><br><b>None. GitHub Actions and Pages.</b></td>
     <td><sub>DEPENDENCIES</sub><br><b>0</b></td>
@@ -37,7 +37,7 @@
 
 Lists of free APIs are long, and nothing in them says who's still there. stillalive calls them all and keeps the record.
 
-New APIs join by themselves when either list adds them. Dead ones are crossed out, called once a week, and come back when they answer.
+New APIs join by themselves when any of the three lists adds them. Dead ones are crossed out, called once a week, and come back when they answer.
 
 ## What the marks mean
 
@@ -45,6 +45,7 @@ New APIs join by themselves when either list adds them. Dead ones are crossed ou
 |---|---|
 | Picks up | Answered the last call |
 | Call refused | Alive, but turned an unknown visitor away |
+| Blocks our calls | Silent to us, but answered someone else's test within three weeks |
 | Takes ages | Three slow answers in a row, against its own usual |
 | Missed a call | Failed just now, twice |
 | Not answering | Three or more failed calls over at least 24 hours |
@@ -57,7 +58,7 @@ New APIs join by themselves when either list adds them. Dead ones are crossed ou
 
 ```mermaid
 flowchart LR
-    lists[("public-apis<br/>public-api-lists")] -->|once a day| cat["data/apis.json"]
+    lists[("three open lists")] -->|once a day| cat["data/apis.json"]
     cat --> round["scripts/round.mjs<br/>one small call each"]
     real["data/endpoints.json<br/>real addresses"] --> round
     round --> state[("data/state.tsv<br/>data/history")]
@@ -86,4 +87,4 @@ To host your own, set **Settings > Pages > Source** to **GitHub Actions**, then 
 
 ## Credits
 
-The APIs come from [public-apis](https://github.com/public-apis/public-apis) and [public-api-lists](https://github.com/public-api-lists/public-api-lists). Records before the first round come from [PolygonLab's weekly test](https://github.com/polygonlab-ai/public-apis-health). All three are MIT, with their notices in [`site/licenses.txt`](site/licenses.txt). The fonts are Archivo and Nanum Pen Script, under the SIL Open Font License.
+The APIs come from [public-apis](https://github.com/public-apis/public-apis), [public-api-lists](https://github.com/public-api-lists/public-api-lists) and [marcelscruz/public-apis](https://github.com/marcelscruz/public-apis). [PolygonLab's weekly test](https://github.com/polygonlab-ai/public-apis-health) gives a second opinion, and the records from before the first round. All four are MIT, with their notices in [`site/licenses.txt`](site/licenses.txt). The fonts are Archivo and Nanum Pen Script, under the SIL Open Font License.
